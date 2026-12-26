@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="generator" content="rsonar">
+<title>{{title}} · rsonar</title>
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div>
+      <p class="brand">rsonar</p>
+      <h1 id="project"></h1>
+      <p id="run" class="run"></p>
+    </div>
+    <button id="theme" class="quiet" type="button">Tema escuro</button>
+  </div>
+  <nav id="tabs" aria-label="Seções do relatório">
+    <a href="#resumo">Visão geral</a>
+    <a href="#complexidade">Complexidade</a>
+    <a href="#arquitetura">Arquitetura</a>
+    <a href="#duplicacao">Duplicação</a>
+    <a href="#findings">Findings</a>
+  </nav>
+</header>
+
+<form id="filters" class="filters" hidden>
+  <label class="grow">Arquivo
+    <input id="filter-file" type="search" placeholder="parte do caminho, como src/api" autocomplete="off" spellcheck="false">
+  </label>
+  <label data-for="findings">Métrica
+    <select id="filter-metric"></select>
+  </label>
+  <label data-for="findings">Severidade
+    <select id="filter-severity"></select>
+  </label>
+  <label data-for="findings">Tipo de ocorrência
+    <select id="filter-rule"></select>
+  </label>
+  <label>Código
+    <select id="filter-scope">
+      <option value="">Produção e testes</option>
+      <option value="production">Só produção</option>
+      <option value="test">Só testes</option>
+    </select>
+  </label>
+  <button id="filter-clear" class="quiet" type="reset">Limpar filtros</button>
+</form>
+
+<main id="view" tabindex="-1"></main>
+
+<footer>
+  <p>Relatório gerado localmente pelo <span id="tool"></span>. Este arquivo não faz nenhuma requisição de rede.</p>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<template id="icons">
+  <svg class="icon" data-icon="good" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7"/><path d="M4.4 7.7l2.1 2.1 4.1-4.4"/></svg>
+  <svg class="icon" data-icon="warning" viewBox="0 0 15 15" aria-hidden="true"><path class="shape" d="M7.5 1L14.4 13.2H.6z"/><path d="M7.5 5.4v3.4M7.5 10.9v.2"/></svg>
+  <svg class="icon" data-icon="critical" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7"/><path d="M5 5l5 5M10 5l-5 5"/></svg>
+  <svg class="icon" data-icon="info" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7"/><path d="M7.5 6.8v3.9M7.5 4.3v.2"/></svg>
+</template>
+<noscript><p class="notice">Este relatório precisa de JavaScript para exibir os dados que carrega consigo.</p></noscript>
+
+<script id="data" type="application/json">{{data}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

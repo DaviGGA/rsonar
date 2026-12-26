@@ -1,0 +1,5 @@
+# Os testes analisam cada subdiretório como um projeto próprio e não leem este arquivo. Ele só vale
+# para `rsonar analyze tests/fixtures`, que gera docs/exemplo.html.
+[project]
+name = "Projetos de teste do rsonar"
+entry_points = ["*/src/index.*", "languages"]

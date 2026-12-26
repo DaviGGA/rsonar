@@ -1,0 +1,64 @@
+[package]
+name = "rsonar"
+version = "0.1.0"
+edition = "2024"
+# O Oxc 0.139 é a versão mais recente que ainda aceita esta toolchain.
+rust-version = "1.94"
+description = "Análise estática de qualidade para JavaScript e TypeScript: 10 métricas, local, offline e sem servidor."
+readme = "README.md"
+publish = false
+
+[dependencies]
+clap = { version = "4.6", features = ["derive", "wrap_help"] }
+globset = "0.4"
+ignore = "0.4"
+memchr = "2"
+oxc = { version = "0.139", default-features = false, features = ["ast_visit", "semantic"] }
+oxc_resolver = "11.23"
+petgraph = { version = "0.8", default-features = false, features = ["graphmap", "std"] }
+rayon = "1.12"
+rustc-hash = "2.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = { version = "1.2", default-features = false, features = ["parse", "serde", "std"] }
+
+[dev-dependencies]
+rayon = "1.12"
+serde_json = "1"
+tempfile = "3"
+
+# Sem isto, `cargo bench` passaria também pelos testes unitários.
+[lib]
+bench = false
+
+[[bin]]
+name = "rsonar"
+path = "src/main.rs"
+bench = false
+
+[[bench]]
+name = "analyze"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+# Mantém o unwind: um arquivo que derrube um analisador é relatado e a análise continua.
+panic = "unwind"
+strip = "symbols"
+
+# Mesmo código do release, com símbolos para o perf/samply.
+[profile.profiling]
+inherits = "release"
+strip = "none"
+debug = "line-tables-only"
+
+# As dependências são otimizadas uma única vez; isso deixa `cargo test` várias vezes mais rápido.
+[profile.dev.package."*"]
+opt-level = 2

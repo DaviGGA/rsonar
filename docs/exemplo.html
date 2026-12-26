@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="generator" content="rsonar">
+<title>Projetos de teste do rsonar · rsonar</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --sunken: #f4f4f4;
+  --ink: #191919;
+  --ink-2: #666666;
+  --line: #e7e7e7;
+  --axis: #c2c2c2;
+  --ring: rgba(11, 11, 11, 0.1);
+  --accent: #257de0;
+  --accent-ink: #1b64be;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --neutral: #8a8a8a;
+  --seq-1: #cce3fd;
+  --seq-2: #9dc8f7;
+  --seq-3: #6aabf1;
+  --seq-4: #338ced;
+  --seq-5: #2370cd;
+  --seq-6: #1757ac;
+  --seq-ink-1: #0b0b0b;
+  --seq-ink-2: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --sunken: #232323;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --line: #303030;
+    --axis: #474747;
+    --ring: rgba(255, 255, 255, 0.1);
+    --accent: #338ced;
+    --accent-ink: #6aabf1;
+    --neutral: #8a8a8a;
+    --seq-1: #0e3d7e;
+    --seq-2: #0f4a96;
+    --seq-3: #1757ac;
+    --seq-4: #1b64be;
+    --seq-5: #519ced;
+    --seq-6: #84b9f3;
+    --seq-ink-1: #ffffff;
+    --seq-ink-2: #0b0b0b;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --sunken: #232323;
+  --ink: #efefef;
+  --ink-2: #9c9c9c;
+  --line: #303030;
+  --axis: #474747;
+  --ring: rgba(255, 255, 255, 0.1);
+  --accent: #338ced;
+  --accent-ink: #6aabf1;
+  --neutral: #8a8a8a;
+  --seq-1: #0e3d7e;
+  --seq-2: #0f4a96;
+  --seq-3: #1757ac;
+  --seq-4: #1b64be;
+  --seq-5: #519ced;
+  --seq-6: #84b9f3;
+  --seq-ink-1: #ffffff;
+  --seq-ink-2: #0b0b0b;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1 { font-size: 24px; line-height: 1.25; font-weight: 650; overflow-wrap: anywhere; }
+h2 { font-size: 17px; font-weight: 650; }
+h3 { font-size: 14px; font-weight: 600; }
+code, pre, .path { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 12.5px; }
+a { color: var(--accent-ink); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus { outline: none; }
+
+/* Cabeçalho e navegação */
+
+.top, .filters, main, footer { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.top { padding-top: 28px; }
+.top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.brand { color: var(--ink-2); font-weight: 600; letter-spacing: 0.02em; }
+.run { color: var(--ink-2); margin-top: 4px; }
+
+nav { display: flex; gap: 4px; margin-top: 20px; border-bottom: 1px solid var(--line); overflow: auto hidden; scrollbar-width: none; }
+nav a {
+  padding: 10px 14px;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--accent); }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+.quiet {
+  background: var(--surface);
+  border: 1px solid var(--ring);
+  border-radius: 6px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+.quiet:hover { background: var(--sunken); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding-top: 20px; }
+.filters label { display: grid; gap: 4px; color: var(--ink-2); font-size: 12.5px; }
+.filters .grow { flex: 1 1 220px; }
+.filters input, .filters select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ring);
+  border-radius: 6px;
+  padding: 6px 10px;
+  height: 34px;
+  width: 100%;
+  max-width: 280px;
+}
+.filters .grow input { max-width: none; }
+
+main { padding-top: 24px; display: grid; gap: 32px; }
+main > * { min-width: 0; }
+footer { color: var(--ink-2); padding-top: 40px; padding-bottom: 40px; font-size: 12.5px; }
+
+.section { display: grid; gap: 12px; }
+.section > * { min-width: 0; }
+.section-head { display: grid; gap: 2px; }
+.section-head p { color: var(--ink-2); max-width: 105ch; }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; }
+.padded { padding: 16px 18px; }
+.columns { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
+.columns > * { min-width: 0; }
+.muted { color: var(--ink-2); }
+.empty { color: var(--ink-2); padding: 24px 18px; }
+.notice { max-width: 1240px; margin: 24px auto; padding: 0 24px; }
+
+/* Cartões das métricas */
+
+.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(212px, 100%), 1fr)); }
+.card {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  text-align: left;
+  color: inherit;
+  text-decoration: none;
+  padding: 14px 16px;
+}
+a.card:hover { border-color: var(--axis); }
+.card-label { color: var(--ink-2); }
+.card-value { font-size: 28px; line-height: 1.25; font-weight: 600; }
+.card-value small { font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.card-detail { color: var(--ink-2); font-size: 12.5px; overflow-wrap: anywhere; }
+.card .status { margin-top: 8px; }
+.status { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+.icon { flex: none; width: 15px; height: 15px; fill: var(--neutral); }
+.icon path { fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icon[data-icon="good"] { fill: var(--good); }
+.icon[data-icon="critical"] { fill: var(--critical); }
+.icon[data-icon="warning"] path { stroke: #0b0b0b; }
+.icon[data-icon="warning"] .shape { fill: var(--warning); stroke: var(--warning); stroke-width: 1; }
+
+/* Barras: um rótulo, a barra e o valor na ponta */
+
+.chart { padding: 16px 18px; display: grid; gap: 14px; align-content: start; }
+.chart figcaption { display: grid; gap: 2px; }
+.bars { display: grid; }
+.bar {
+  display: grid;
+  grid-template-columns: var(--label, 64px) 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+  width: 100%;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+}
+button.bar:hover, .bar:hover { background: var(--sunken); }
+.bar-label { display: flex; align-items: center; gap: 6px; min-width: 0; font-variant-numeric: tabular-nums; }
+.bar-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { display: flex; align-items: center; gap: 8px; border-left: 1px solid var(--axis); height: 100%; min-height: 30px; }
+.bar-fill { height: 16px; border-radius: 0 4px 4px 0; background: var(--fill, var(--accent)); width: calc((100% - 56px) * var(--size)); min-width: 2px; }
+.bar-fill.zero { min-width: 0; }
+.bar-value { font-variant-numeric: tabular-nums; }
+.limit { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 12px; padding: 1px 4px; }
+.limit::before { content: ""; flex: 1; border-top: 1.5px dashed var(--ink-2); }
+
+/* Tabelas */
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 12px; vertical-align: top; }
+thead th { color: var(--ink-2); font-weight: 500; font-size: 12.5px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+tbody tr + tr > * { border-top: 1px solid var(--line); }
+tbody th { font-weight: 400; }
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.over { font-weight: 650; }
+.over .icon { vertical-align: -2px; margin-right: 5px; }
+.sort { background: none; border: 0; padding: 0; color: inherit; }
+.sort:hover { color: var(--ink); }
+[aria-sort] .sort { color: var(--ink); font-weight: 600; }
+[aria-sort="ascending"] .sort::after { content: " ↑"; }
+[aria-sort="descending"] .sort::after { content: " ↓"; }
+.more { display: flex; align-items: center; gap: 12px; padding: 12px; border-top: 1px solid var(--line); color: var(--ink-2); }
+
+.path { overflow-wrap: anywhere; text-align: left; background: none; border: 0; padding: 0; }
+.path .dir { color: var(--ink-2); }
+button.path:hover { text-decoration: underline; }
+.tag {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid var(--ring);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Relações entre módulos */
+
+.explorer { display: grid; grid-template-columns: 1fr minmax(220px, 0.8fr) 1fr; }
+.explorer > * { padding: 16px 18px; min-width: 0; }
+.explorer > * + * { border-left: 1px solid var(--line); }
+.explorer ul { display: grid; gap: 6px; margin-top: 10px; max-height: 320px; overflow-y: auto; }
+.explorer .focus { background: var(--sunken); }
+.explorer dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-top: 12px; }
+.explorer dt { color: var(--ink-2); }
+.explorer dd { font-variant-numeric: tabular-nums; text-align: right; }
+
+.matrix { width: auto; border-collapse: separate; border-spacing: 2px; }
+.matrix th, .matrix td { border: 0 !important; padding: 5px 8px; }
+.matrix thead th { vertical-align: bottom; font-family: ui-monospace, Consolas, monospace; }
+.matrix thead span { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 220px; }
+.matrix tbody th { white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+.matrix td { min-width: 44px; text-align: center; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.matrix .own { color: var(--ink-2); background: var(--sunken); }
+.s1 { background: var(--seq-1); color: var(--seq-ink-1); }
+.s2 { background: var(--seq-2); color: var(--seq-ink-1); }
+.s3 { background: var(--seq-3); color: var(--seq-ink-1); }
+.s4 { background: var(--seq-4); color: var(--seq-ink-1); }
+.s5 { background: var(--seq-5); color: var(--seq-ink-2); }
+.s6 { background: var(--seq-6); color: var(--seq-ink-2); }
+
+.cycle { display: grid; gap: 10px; }
+.cycle-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cycle ol { display: grid; gap: 8px; }
+.cycle li { overflow-wrap: anywhere; }
+.arrow { color: var(--ink-2); padding: 0 6px; }
+
+/* Blocos duplicados e ocorrências */
+
+details > summary { cursor: pointer; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+details > summary::before { content: "▸"; color: var(--ink-2); width: 10px; }
+details[open] > summary::before { content: "▾"; }
+details > summary::-webkit-details-marker { display: none; }
+.stack > * + * { border-top: 1px solid var(--line); }
+.detail { padding: 0 18px 16px 42px; display: grid; gap: 12px; }
+.detail ul { display: grid; gap: 4px; }
+
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--sunken);
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.issue { display: grid; grid-template-columns: 92px 1fr; gap: 4px 14px; padding: 14px 18px; }
+.issue-body { display: grid; gap: 6px; min-width: 0; }
+.issue-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.issue-title { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.issue p { overflow-wrap: anywhere; }
+.issue > .status { align-self: start; margin-top: 1px; }
+
+#tip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--ring);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  padding: 7px 10px;
+  max-width: 320px;
+}
+#tip strong { display: block; }
+#tip span { color: var(--ink-2); font-size: 12.5px; }
+
+@media (max-width: 760px) {
+  .top, .filters, main, footer { padding-left: 16px; padding-right: 16px; }
+  .explorer { grid-template-columns: 1fr; }
+  .explorer > * + * { border-left: 0; border-top: 1px solid var(--line); }
+  .explorer .focus { order: -1; }
+  .issue { grid-template-columns: 1fr; }
+  .detail { padding-left: 18px; }
+}
+
+@media print {
+  nav, .filters, #theme, .more { display: none; }
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div>
+      <p class="brand">rsonar</p>
+      <h1 id="project"></h1>
+      <p id="run" class="run"></p>
+    </div>
+    <button id="theme" class="quiet" type="button">Tema escuro</button>
+  </div>
+  <nav id="tabs" aria-label="Seções do relatório">
+    <a href="#resumo">Visão geral</a>
+    <a href="#complexidade">Complexidade</a>
+    <a href="#arquitetura">Arquitetura</a>
+    <a href="#duplicacao">Duplicação</a>
+    <a href="#findings">Findings</a>
+  </nav>
+</header>
+
+<form id="filters" class="filters" hidden>
+  <label class="grow">Arquivo
+    <input id="filter-file" type="search" placeholder="parte do caminho, como src/api" autocomplete="off" spellcheck="false">
+  </label>
+  <label data-for="findings">Métrica
+    <select id="filter-metric"></select>
+  </label>
+  <label data-for="findings">Severidade
+    <select id="filter-severity"></select>
+  </label>
+  <label data-for="findings">Tipo de ocorrência
+    <select id="filter-rule"></select>
+  </label>
+  <label>Código
+    <select id="filter-scope">
+      <option value="">Produção e testes</option>
+      <option value="production">Só produção</option>
+      <option value="test">Só testes</option>
+    </select>
+  </label>
+  <button id="filter-clear" class="quiet" type="reset">Limpar filtros</button>
+</form>
+
+<main id="view" tabindex="-1"></main>
+
+<footer>
+  <p>Relatório gerado localmente pelo <span id="tool"></span>. Este arquivo não faz nenhuma requisição de rede.</p>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<template id="icons">
+  <svg class="icon" data-icon="good" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7"/><path d="M4.4 7.7l2.1 2.1 4.1-4.4"/></svg>
+  <svg class="icon" data-icon="warning" viewBox="0 0 15 15" aria-hidden="true"><path class="shape" d="M7.5 1L14.4 13.2H.6z"/><path d="M7.5 5.4v3.4M7.5 10.9v.2"/></svg>
+  <svg class="icon" data-icon="critical" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7"/><path d="M5 5l5 5M10 5l-5 5"/></svg>
+  <svg class="icon" data-icon="info" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7"/><path d="M7.5 6.8v3.9M7.5 4.3v.2"/></svg>
+</template>
+<noscript><p class="notice">Este relatório precisa de JavaScript para exibir os dados que carrega consigo.</p></noscript>
+
+<script id="data" type="application/json">{"schemaVersion":1,"tool":{"name":"rsonar","version":"0.1.0"},"project":"Projetos de teste do rsonar","analysis":{"date":"2026-12-26T20:08:15Z","durationMs":99.07,"phases":{"discovery":61.33,"files":30.55,"project":7.18},"metrics":["cyclomatic","cognitive","cbo","lcom","duplication","circular-dependencies","coupling","nesting","dead-code","findings"]},"limits":{"cyclomatic":10,"cognitive":15,"nesting":4,"cbo":14,"lcom4":1,"efferentCoupling":20},"summary":{"files":35,"testFiles":1,"filesWithParseErrors":1,"lines":248,"codeLines":207,"functions":44,"classes":4,"issues":{"error":0,"warning":11,"info":7},"cyclomatic":{"count":45,"average":1.89,"max":13,"maxAt":{"file":"high-complexity/src/index.js","line":5,"name":"route"},"limit":10,"aboveLimit":1,"buckets":[{"from":1,"to":5,"count":41},{"from":6,"to":10,"count":3},{"from":11,"to":20,"count":1},{"from":21,"to":50,"count":0},{"from":51,"count":0}]},"cognitive":{"count":45,"average":1.33,"max":19,"maxAt":{"file":"high-complexity/src/index.js","line":5,"name":"route"},"limit":15,"aboveLimit":1,"buckets":[{"from":0,"to":7,"count":43},{"from":8,"to":15,"count":1},{"from":16,"to":30,"count":1},{"from":31,"to":75,"count":0},{"from":76,"count":0}]},"nesting":{"count":45,"average":0.49,"max":6,"maxAt":{"file":"nesting/src/index.js","line":2,"name":"pyramid"},"limit":4,"aboveLimit":1,"buckets":[{"from":0,"to":2,"count":43},{"from":3,"to":4,"count":1},{"from":5,"to":8,"count":1},{"from":9,"to":20,"count":0},{"from":21,"count":0}]},"cbo":{"count":4,"average":0.5,"max":2,"maxAt":{"file":"cohesion/src/account.ts","line":6,"name":"Account"},"limit":14,"aboveLimit":0,"buckets":[{"from":0,"to":7,"count":4},{"from":8,"to":14,"count":0},{"from":15,"to":28,"count":0},{"from":29,"to":70,"count":0},{"from":71,"count":0}]},"lcom4":{"count":2,"average":2.0,"max":3,"maxAt":{"file":"cohesion/src/utilities.ts","line":3,"name":"Utilities"},"limit":1,"aboveLimit":1,"buckets":[{"from":1,"to":1,"count":1},{"from":2,"to":2,"count":0},{"from":3,"to":5,"count":1},{"from":6,"count":0}]},"duplication":{"duplicatedLines":24,"totalLines":246,"percent":9.76,"blocks":1,"files":2},"circularDependencies":{"groups":2,"typeOnlyGroups":1,"directCycles":1,"indirectCycles":1,"modules":5,"largestGroup":3},"coupling":{"modules":34,"dependencies":23,"average":0.68,"maxAfferent":{"file":"cycles/src/direct/a.ts","value":2},"maxEfferent":{"file":"cycles/src/index.ts","value":4},"aboveLimit":0},"deadCode":{"certain":5,"suspect":5},"findings":{"error":0,"warning":2,"info":0}},"files":[{"path":"cohesion/src/account.ts","scope":"production","lines":24,"codeLines":17,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"cbo":{"average":2.0,"max":2},"coupling":{"afferent":1,"efferent":1,"instability":0.5,"dependencies":["cohesion/src/money.ts"]},"functions":[{"name":"Account.constructor","kind":"constructor","line":9,"endLine":9,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"Account.deposit","kind":"method","line":11,"endLine":14,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"Account.withdraw","kind":"method","line":16,"endLine":19,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"Account.log","kind":"method","line":21,"endLine":23,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[{"name":"Account","line":6,"endLine":24,"cbo":2,"dependencies":["Logger","Money"],"lcom4":1,"methodGroups":[["deposit","withdraw","log"]]}]},{"path":"cohesion/src/index.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"coupling":{"afferent":0,"efferent":2,"instability":1.0,"dependencies":["cohesion/src/account.ts","cohesion/src/utilities.ts"]},"functions":[],"classes":[]},{"path":"cohesion/src/money.ts","scope":"production","lines":5,"codeLines":4,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"cbo":{"average":0.0,"max":0},"coupling":{"afferent":1,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[{"name":"Money.constructor","kind":"constructor","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"round","kind":"arrow","line":5,"endLine":5,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[{"name":"Money","line":1,"endLine":3,"cbo":0,"dependencies":[]}]},{"path":"cohesion/src/utilities.ts","scope":"production","lines":24,"codeLines":17,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"cbo":{"average":0.0,"max":0},"coupling":{"afferent":1,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[{"name":"Utilities.hit","kind":"method","line":7,"endLine":9,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"get Utilities.hits","kind":"getter","line":11,"endLine":13,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"Utilities.add","kind":"method","line":15,"endLine":17,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"Utilities.names","kind":"arrow","line":19,"endLine":19,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"Utilities.slug","kind":"method","line":21,"endLine":23,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[{"name":"Utilities","line":3,"endLine":24,"cbo":0,"dependencies":[],"lcom4":3,"methodGroups":[["hit","hits"],["add","names"],["slug"]]}]},{"path":"cycles/src/direct/a.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":2,"efferent":1,"instability":0.33,"dependencies":["cycles/src/direct/b.ts"]},"functions":[{"name":"a","kind":"arrow","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"cycles/src/direct/b.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":1,"efferent":1,"instability":0.5,"dependencies":["cycles/src/direct/a.ts"]},"functions":[{"name":"b","kind":"arrow","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"cycles/src/index.ts","scope":"production","lines":4,"codeLines":4,"duplicatedLines":0,"coupling":{"afferent":0,"efferent":4,"instability":1.0,"dependencies":["cycles/src/direct/a.ts","cycles/src/indirect/c.ts","cycles/src/lazy/page.ts","cycles/src/types/user.ts"]},"functions":[],"classes":[]},{"path":"cycles/src/indirect/c.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":2,"efferent":1,"instability":0.33,"dependencies":["cycles/src/indirect/d.ts"]},"functions":[{"name":"c","kind":"arrow","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"cycles/src/indirect/d.ts","scope":"production","lines":1,"codeLines":1,"duplicatedLines":0,"coupling":{"afferent":1,"efferent":1,"instability":0.5,"dependencies":["cycles/src/indirect/e.ts"]},"functions":[],"classes":[]},{"path":"cycles/src/indirect/e.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":1,"efferent":1,"instability":0.5,"dependencies":["cycles/src/indirect/c.ts"]},"functions":[{"name":"e","kind":"arrow","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"cycles/src/lazy/page.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":2,"efferent":1,"instability":0.33,"dependencies":["cycles/src/lazy/router.ts"]},"functions":[{"name":"page","kind":"arrow","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"cycles/src/lazy/router.ts","scope":"production","lines":1,"codeLines":1,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.5,"max":1},"coupling":{"afferent":1,"efferent":1,"instability":0.5,"dependencies":["cycles/src/lazy/page.ts"]},"functions":[{"name":"open","kind":"arrow","line":1,"endLine":1,"cyclomatic":1,"cognitive":0,"nesting":1,"deepestLine":1},{"name":"callback de then","kind":"arrow","line":1,"endLine":1,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"cycles/src/types/order.ts","scope":"production","lines":3,"codeLines":2,"duplicatedLines":0,"coupling":{"afferent":1,"efferent":1,"instability":0.5,"dependencies":["cycles/src/types/user.ts"]},"functions":[],"classes":[]},{"path":"cycles/src/types/user.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"coupling":{"afferent":2,"efferent":1,"instability":0.33,"dependencies":["cycles/src/types/order.ts"]},"functions":[],"classes":[]},{"path":"dead-code/src/barrel.ts","scope":"production","lines":1,"codeLines":1,"duplicatedLines":0,"coupling":{"afferent":1,"efferent":1,"instability":0.5,"dependencies":["dead-code/src/deep.ts"]},"functions":[],"classes":[]},{"path":"dead-code/src/deep.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"coupling":{"afferent":1,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[],"classes":[]},{"path":"dead-code/src/index.ts","scope":"production","lines":19,"codeLines":15,"duplicatedLines":0,"cyclomatic":{"average":1.5,"max":2},"cognitive":{"average":1.0,"max":1},"nesting":{"average":0.5,"max":1},"cbo":{"average":0.0,"max":0},"coupling":{"afferent":0,"efferent":3,"instability":1.0,"dependencies":["dead-code/src/barrel.ts","dead-code/src/library.ts","dead-code/src/tools.ts"]},"functions":[{"name":"orphan","kind":"function","line":7,"endLine":9,"cyclomatic":1,"cognitive":1,"nesting":0},{"name":"main","kind":"function","line":13,"endLine":19,"cyclomatic":2,"cognitive":1,"nesting":1,"deepestLine":14}],"classes":[{"name":"Relic","line":11,"endLine":11,"cbo":0,"dependencies":[]}]},{"path":"dead-code/src/island.ts","scope":"production","lines":1,"codeLines":1,"duplicatedLines":0,"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[],"classes":[]},{"path":"dead-code/src/library.test.ts","scope":"test","lines":2,"codeLines":2,"coupling":{"afferent":0,"efferent":1,"instability":1.0,"dependencies":["dead-code/src/library.ts"]},"functions":[],"classes":[]},{"path":"dead-code/src/library.ts","scope":"production","lines":4,"codeLines":4,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":2,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[{"name":"used","kind":"arrow","line":1,"endLine":1,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"helper","kind":"arrow","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"unusedExport","kind":"arrow","line":3,"endLine":3,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"internal","kind":"arrow","line":4,"endLine":4,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"dead-code/src/tools.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":1.0,"max":1},"cognitive":{"average":0.0,"max":0},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":1,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[{"name":"first","kind":"arrow","line":1,"endLine":1,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"second","kind":"arrow","line":2,"endLine":2,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"duplication/src/index.ts","scope":"production","lines":3,"codeLines":3,"duplicatedLines":0,"coupling":{"afferent":0,"efferent":3,"instability":1.0,"dependencies":["duplication/src/invoices.ts","duplication/src/receipts.ts","duplication/src/summary.ts"]},"functions":[],"classes":[]},{"path":"duplication/src/invoices.ts","scope":"production","lines":15,"codeLines":14,"duplicatedLines":11,"cyclomatic":{"average":6.0,"max":6},"cognitive":{"average":6.0,"max":6},"nesting":{"average":2.0,"max":2},"coupling":{"afferent":1,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[{"name":"totalInvoices","kind":"function","line":3,"endLine":15,"cyclomatic":6,"cognitive":6,"nesting":2,"deepestLine":6}],"classes":[]},{"path":"duplication/src/receipts.ts","scope":"production","lines":18,"codeLines":14,"duplicatedLines":13,"cyclomatic":{"average":6.0,"max":6},"cognitive":{"average":6.0,"max":6},"nesting":{"average":2.0,"max":2},"coupling":{"afferent":1,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[{"name":"totalReceipts","kind":"function","line":4,"endLine":18,"cyclomatic":6,"cognitive":6,"nesting":2,"deepestLine":8}],"classes":[]},{"path":"duplication/src/summary.ts","scope":"production","lines":7,"codeLines":7,"duplicatedLines":0,"cyclomatic":{"average":2.0,"max":3},"cognitive":{"average":1.0,"max":2},"nesting":{"average":0.5,"max":1},"coupling":{"afferent":1,"efferent":0,"instability":0.0,"dependencies":[]},"functions":[{"name":"summarize","kind":"function","line":1,"endLine":7,"cyclomatic":3,"cognitive":2,"nesting":1,"deepestLine":3},{"name":"callback de sort","kind":"arrow","line":3,"endLine":3,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"high-complexity/src/index.js","scope":"production","lines":42,"codeLines":36,"duplicatedLines":0,"cyclomatic":{"average":7.0,"max":13},"cognitive":{"average":9.5,"max":19},"nesting":{"average":1.5,"max":3},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"route","kind":"function","line":5,"endLine":39,"cyclomatic":13,"cognitive":19,"nesting":3,"deepestLine":20},{"name":"noop","kind":"arrow","line":42,"endLine":42,"cyclomatic":1,"cognitive":0,"nesting":0}],"classes":[]},{"path":"languages/src/broken.ts","scope":"production","lines":2,"codeLines":0,"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[],"classes":[]},{"path":"languages/src/common.cjs","scope":"production","lines":3,"codeLines":3,"duplicatedLines":0,"cyclomatic":{"average":2.0,"max":2},"cognitive":{"average":1.0,"max":1},"nesting":{"average":1.0,"max":1},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"(módulo)","kind":"module","line":1,"endLine":4,"cyclomatic":2,"cognitive":1,"nesting":1,"deepestLine":2}],"classes":[]},{"path":"languages/src/component.jsx","scope":"production","lines":1,"codeLines":1,"duplicatedLines":0,"cyclomatic":{"average":2.0,"max":2},"cognitive":{"average":1.0,"max":1},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"Component","kind":"arrow","line":1,"endLine":1,"cyclomatic":2,"cognitive":1,"nesting":0}],"classes":[]},{"path":"languages/src/component.tsx","scope":"production","lines":1,"codeLines":1,"duplicatedLines":0,"cyclomatic":{"average":2.0,"max":2},"cognitive":{"average":1.0,"max":1},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"Typed","kind":"arrow","line":1,"endLine":1,"cyclomatic":2,"cognitive":1,"nesting":0}],"classes":[]},{"path":"languages/src/module.mjs","scope":"production","lines":1,"codeLines":1,"duplicatedLines":0,"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[],"classes":[]},{"path":"languages/src/plain.js","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":2.0,"max":2},"cognitive":{"average":1.0,"max":1},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"plain","kind":"function","line":1,"endLine":1,"cyclomatic":2,"cognitive":1,"nesting":0}],"classes":[]},{"path":"languages/src/typed.ts","scope":"production","lines":2,"codeLines":2,"duplicatedLines":0,"cyclomatic":{"average":2.0,"max":2},"cognitive":{"average":1.0,"max":1},"nesting":{"average":0.0,"max":0},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"typed","kind":"arrow","line":1,"endLine":1,"cyclomatic":2,"cognitive":1,"nesting":0}],"classes":[]},{"path":"low-complexity/src/index.ts","scope":"production","lines":13,"codeLines":9,"duplicatedLines":0,"cyclomatic":{"average":1.25,"max":2},"cognitive":{"average":0.25,"max":1},"nesting":{"average":0.25,"max":1},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"fullName","kind":"function","line":3,"endLine":5,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"initials","kind":"function","line":7,"endLine":9,"cyclomatic":1,"cognitive":0,"nesting":1,"deepestLine":8},{"name":"callback de map","kind":"arrow","line":8,"endLine":8,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"greeting","kind":"function","line":11,"endLine":13,"cyclomatic":2,"cognitive":1,"nesting":0}],"classes":[]},{"path":"nesting/src/index.js","scope":"production","lines":33,"codeLines":29,"duplicatedLines":0,"cyclomatic":{"average":3.25,"max":6},"cognitive":{"average":4.75,"max":13},"nesting":{"average":2.5,"max":6},"coupling":{"afferent":0,"efferent":0,"dependencies":[]},"functions":[{"name":"pyramid","kind":"function","line":2,"endLine":19,"cyclomatic":6,"cognitive":13,"nesting":6,"deepestLine":9},{"name":"callback de forEach","kind":"arrow","line":9,"endLine":11,"cyclomatic":1,"cognitive":0,"nesting":0},{"name":"flat","kind":"function","line":22,"endLine":27,"cyclomatic":3,"cognitive":3,"nesting":2,"deepestLine":24},{"name":"drain","kind":"function","line":29,"endLine":33,"cyclomatic":3,"cognitive":3,"nesting":2,"deepestLine":31}],"classes":[]}],"cycles":[{"modules":["cycles/src/direct/a.ts","cycles/src/direct/b.ts"],"cycles":[["cycles/src/direct/a.ts","cycles/src/direct/b.ts"]]},{"modules":["cycles/src/indirect/c.ts","cycles/src/indirect/d.ts","cycles/src/indirect/e.ts"],"cycles":[["cycles/src/indirect/c.ts","cycles/src/indirect/d.ts","cycles/src/indirect/e.ts"]]},{"modules":["cycles/src/types/order.ts","cycles/src/types/user.ts"],"cycles":[["cycles/src/types/order.ts","cycles/src/types/user.ts"]],"typeOnly":true}],"duplicatedBlocks":[{"tokens":104,"lines":13,"occurrences":[{"file":"duplication/src/invoices.ts","line":4,"endLine":14},{"file":"duplication/src/receipts.ts","line":5,"endLine":17}]}],"issues":[{"rule":"low-cohesion","severity":"info","confidence":"certain","file":"cohesion/src/utilities.ts","line":3,"column":8,"endLine":24,"endColumn":2,"message":"Os métodos de `Utilities` formam 3 grupos sem relação entre si: {hit, hits} {add, names} {slug}.","suggestion":"Considere uma classe para cada grupo, ou funções para os que não usam estado."},{"rule":"circular-dependency","severity":"warning","confidence":"certain","file":"cycles/src/direct/a.ts","line":1,"column":1,"endLine":1,"endColumn":1,"message":"Os módulos formam um ciclo: cycles/src/direct/a.ts → cycles/src/direct/b.ts → cycles/src/direct/a.ts.","suggestion":"Mova o que é compartilhado para um terceiro módulo, ou inverta uma das dependências.","related":[{"file":"cycles/src/direct/b.ts","line":1,"endLine":1}]},{"rule":"circular-dependency","severity":"warning","confidence":"certain","file":"cycles/src/indirect/c.ts","line":1,"column":1,"endLine":1,"endColumn":1,"message":"Os módulos formam um ciclo: cycles/src/indirect/c.ts → cycles/src/indirect/d.ts → cycles/src/indirect/e.ts → cycles/src/indirect/c.ts.","suggestion":"Mova o que é compartilhado para um terceiro módulo, ou inverta uma das dependências.","related":[{"file":"cycles/src/indirect/d.ts","line":1,"endLine":1},{"file":"cycles/src/indirect/e.ts","line":1,"endLine":1}]},{"rule":"type-only-cycle","severity":"info","confidence":"certain","file":"cycles/src/types/order.ts","line":2,"column":1,"endLine":2,"endColumn":1,"message":"Os módulos formam um ciclo: cycles/src/types/order.ts → cycles/src/types/user.ts → cycles/src/types/order.ts.","suggestion":"Mova os tipos compartilhados para um módulo só deles.","related":[{"file":"cycles/src/types/user.ts","line":1,"endLine":1}]},{"rule":"unused-export","severity":"info","confidence":"suspect","file":"dead-code/src/deep.ts","line":2,"column":14,"endLine":2,"endColumn":27,"message":"`neverImported` é exportado, mas nenhum módulo do projeto o usa.","suggestion":"Remova a declaração se o nome não faz parte de uma API pública."},{"rule":"unused-import","severity":"warning","confidence":"certain","file":"dead-code/src/index.ts","line":1,"column":16,"endLine":1,"endColumn":22,"message":"`helper` é importado, mas nunca usado.","suggestion":"Remova o nome do import. Se o módulo precisa ser executado, use `import 'modulo';`."},{"rule":"unused-variable","severity":"warning","confidence":"certain","file":"dead-code/src/index.ts","line":5,"column":7,"endLine":5,"endColumn":16,"message":"`forgotten` é declarada, mas nunca usada.","suggestion":"Remova a variável, ou comece o nome com `_` se ela for intencional."},{"rule":"unused-function","severity":"warning","confidence":"certain","file":"dead-code/src/index.ts","line":7,"column":10,"endLine":7,"endColumn":16,"message":"A função `orphan` só é mencionada dentro dela mesma.","suggestion":"Remova a função."},{"rule":"unused-class","severity":"warning","confidence":"certain","file":"dead-code/src/index.ts","line":11,"column":7,"endLine":11,"endColumn":12,"message":"A classe `Relic` nunca é usada fora dela mesma.","suggestion":"Remova a classe."},{"rule":"unreachable-code","severity":"warning","confidence":"certain","file":"dead-code/src/index.ts","line":18,"column":3,"endLine":18,"endColumn":24,"message":"Este trecho nunca é executado: o `return` da linha 17 encerra o fluxo antes.","suggestion":"Remova o trecho ou corrija a condição do desvio."},{"rule":"unused-module","severity":"info","confidence":"suspect","file":"dead-code/src/island.ts","line":1,"column":1,"endLine":1,"endColumn":1,"message":"Nenhum módulo do projeto importa este arquivo e ele não parece ser um ponto de entrada.","suggestion":"Se ele é executado de outra forma, inclua-o em `project.entry_points`."},{"rule":"unused-export","severity":"info","confidence":"suspect","file":"dead-code/src/library.ts","line":3,"column":14,"endLine":3,"endColumn":26,"message":"`unusedExport` é exportado, mas nenhum módulo do projeto o usa.","suggestion":"Remova a declaração se o nome não faz parte de uma API pública."},{"rule":"unused-export","severity":"info","confidence":"suspect","file":"dead-code/src/library.ts","line":4,"column":14,"endLine":4,"endColumn":22,"message":"`internal` é exportado, mas só é usado dentro do próprio módulo.","suggestion":"Remova o `export` se o nome não faz parte de uma API pública."},{"rule":"unused-export","severity":"info","confidence":"suspect","file":"dead-code/src/tools.ts","line":2,"column":14,"endLine":2,"endColumn":20,"message":"`second` é exportado, mas nenhum módulo do projeto o usa.","suggestion":"Remova a declaração se o nome não faz parte de uma API pública."},{"rule":"duplicated-code","severity":"warning","confidence":"certain","file":"duplication/src/invoices.ts","line":4,"column":1,"endLine":14,"endColumn":1,"message":"Bloco de 13 linhas (104 tokens) repetido em 2 lugares.","suggestion":"Extraia o trecho comum para uma função ou módulo compartilhado.","related":[{"file":"duplication/src/receipts.ts","line":5,"endLine":17}]},{"rule":"high-cyclomatic-complexity","severity":"warning","confidence":"certain","file":"high-complexity/src/index.js","line":5,"column":8,"endLine":39,"endColumn":2,"message":"`route` tem complexidade ciclomática 13 (limite 10).","suggestion":"Divida a função, ou troque cadeias de condições por uma tabela."},{"rule":"high-cognitive-complexity","severity":"warning","confidence":"certain","file":"high-complexity/src/index.js","line":5,"column":8,"endLine":39,"endColumn":2,"message":"`route` tem complexidade cognitiva 19 (limite 15).","suggestion":"Use retornos antecipados e extraia os blocos aninhados para funções."},{"rule":"deep-nesting","severity":"warning","confidence":"certain","file":"nesting/src/index.js","line":9,"column":35,"endLine":11,"endColumn":16,"message":"`pyramid` chega a 6 níveis de aninhamento neste ponto (limite 4).","suggestion":"Inverta condições para sair cedo, ou extraia o bloco interno."}],"parseErrors":[{"file":"languages/src/broken.ts","line":2,"column":24,"message":"Unexpected token"}],"rules":[{"id":"high-cyclomatic-complexity","title":"Complexidade ciclomática alta","description":"A função tem mais caminhos de execução independentes do que o limite configurado.","metrics":["cyclomatic"],"defaultSeverity":"warning"},{"id":"high-cognitive-complexity","title":"Complexidade cognitiva alta","description":"O fluxo da função é difícil de acompanhar: há muitas quebras de fluxo ou aninhamento.","metrics":["cognitive"],"defaultSeverity":"warning"},{"id":"deep-nesting","title":"Aninhamento profundo","description":"Estruturas de controle e funções estão aninhadas além do limite configurado.","metrics":["nesting"],"defaultSeverity":"warning"},{"id":"high-class-coupling","title":"Classe muito acoplada","description":"A classe depende de mais classes e módulos do que o limite configurado (CBO).","metrics":["cbo"],"defaultSeverity":"warning"},{"id":"low-cohesion","title":"Classe pouco coesa","description":"Os métodos formam grupos que não compartilham estado nem se chamam (LCOM4 acima do limite).","metrics":["lcom"],"defaultSeverity":"info"},{"id":"high-efferent-coupling","title":"Módulo com dependências demais","description":"O módulo depende de mais módulos internos do que o limite configurado (Ce).","metrics":["coupling"],"defaultSeverity":"info"},{"id":"circular-dependency","title":"Dependência circular","description":"Módulos se importam em ciclo durante o carregamento, o que pode expor valores ainda não inicializados.","metrics":["circular-dependencies"],"defaultSeverity":"warning"},{"id":"type-only-cycle","title":"Ciclo apenas de tipos","description":"O ciclo só existe por causa de importações de tipo, que desaparecem na compilação.","metrics":["circular-dependencies"],"defaultSeverity":"info"},{"id":"duplicated-code","title":"Código duplicado","description":"O mesmo trecho, ignorando formatação, comentários, literais e nomes locais, aparece em mais de um lugar.","metrics":["duplication"],"defaultSeverity":"warning"},{"id":"unused-import","title":"Import não utilizado","description":"O nome importado nunca é referenciado no arquivo.","metrics":["dead-code"],"defaultSeverity":"warning"},{"id":"unused-variable","title":"Variável não utilizada","description":"O valor da variável nunca é lido.","metrics":["dead-code","findings"],"defaultSeverity":"warning"},{"id":"unused-function","title":"Função não referenciada","description":"A função não é exportada nem referenciada fora do próprio corpo.","metrics":["dead-code"],"defaultSeverity":"warning"},{"id":"unused-class","title":"Classe não utilizada","description":"A classe não é exportada nem referenciada fora do próprio corpo.","metrics":["dead-code"],"defaultSeverity":"warning"},{"id":"unused-type","title":"Tipo não utilizado","description":"A interface, o alias ou o enum não é exportado nem referenciado.","metrics":["dead-code"],"defaultSeverity":"warning"},{"id":"unreachable-code","title":"Código inacessível","description":"O trecho vem depois de um return, throw, break ou continue incondicional.","metrics":["dead-code","findings"],"defaultSeverity":"warning"},{"id":"unused-export","title":"Exportação sem uso no projeto","description":"Nenhum módulo do projeto importa este nome.","metrics":["dead-code"],"defaultSeverity":"info"},{"id":"unused-module","title":"Módulo sem importadores","description":"Nenhum módulo do projeto importa o arquivo e ele não parece ser um ponto de entrada.","metrics":["dead-code"],"defaultSeverity":"info"},{"id":"constant-condition","title":"Condição constante","description":"O resultado da condição é sempre o mesmo.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"contradictory-comparison","title":"Comparações contraditórias","description":"A combinação de comparações sobre o mesmo valor é sempre verdadeira ou sempre falsa.","metrics":["findings"],"defaultSeverity":"error"},{"id":"identical-operands","title":"Operandos idênticos","description":"Os dois lados do operador são a mesma expressão.","metrics":["findings"],"defaultSeverity":"error"},{"id":"invalid-typeof","title":"Comparação de typeof inválida","description":"O valor comparado nunca é produzido por typeof.","metrics":["findings"],"defaultSeverity":"error"},{"id":"nan-comparison","title":"Comparação com NaN","description":"NaN é diferente de tudo, inclusive de si mesmo.","metrics":["findings"],"defaultSeverity":"error"},{"id":"new-object-comparison","title":"Comparação com objeto recém-criado","description":"Objetos são comparados por referência, então um literal novo nunca é igual a outro valor.","metrics":["findings"],"defaultSeverity":"error"},{"id":"loose-equality","title":"Igualdade com coerção de tipos","description":"== e != convertem os operandos antes de comparar.","metrics":["findings"],"defaultSeverity":"info"},{"id":"comparison-as-statement","title":"Comparação sem efeito","description":"O resultado da comparação é descartado; provavelmente era uma atribuição.","metrics":["findings"],"defaultSeverity":"error"},{"id":"unsafe-negation","title":"Negação aplicada ao operando errado","description":"A negação se aplica só ao lado esquerdo de in ou instanceof.","metrics":["findings"],"defaultSeverity":"error"},{"id":"assignment-in-condition","title":"Atribuição dentro de condição","description":"A condição atribui um valor em vez de comparar.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"promise-in-condition","title":"Promise usada como condição","description":"Uma Promise é sempre verdadeira; faltou await.","metrics":["findings"],"defaultSeverity":"error"},{"id":"duplicate-condition","title":"Condição repetida","description":"Um ramo anterior já trata a mesma condição, então este nunca executa.","metrics":["findings"],"defaultSeverity":"error"},{"id":"duplicate-key","title":"Chave duplicada","description":"A segunda definição substitui a primeira em silêncio.","metrics":["findings"],"defaultSeverity":"error"},{"id":"identical-branches","title":"Ramos idênticos","description":"Todos os ramos fazem a mesma coisa, então a condição é inútil.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"switch-fallthrough","title":"Queda para o próximo case","description":"O case termina sem break, return ou throw e continua no seguinte.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"missing-callback-return","title":"Callback sem retorno","description":"O método usa o valor devolvido pelo callback, mas o callback nunca devolve nada.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"loop-runs-once","title":"Laço que executa no máximo uma vez","description":"O corpo do laço sempre sai antes da segunda iteração.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"const-reassignment","title":"Reatribuição de constante","description":"Escrever em const ou em um import lança TypeError em tempo de execução.","metrics":["findings"],"defaultSeverity":"error"},{"id":"unsafe-finally","title":"Desvio de fluxo em finally","description":"Um desvio dentro de finally descarta o retorno ou a exceção do bloco try.","metrics":["findings"],"defaultSeverity":"error"},{"id":"empty-catch","title":"Erro ignorado em silêncio","description":"O bloco catch está vazio e não explica por quê.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"floating-promise","title":"Promise não tratada","description":"O resultado e uma eventual rejeição da Promise são ignorados.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"async-promise-executor","title":"Executor de Promise assíncrono","description":"Erros lançados em um executor async não rejeitam a Promise.","metrics":["findings"],"defaultSeverity":"error"},{"id":"dangerous-eval","title":"Execução dinâmica de código","description":"Texto é executado como código, o que abre espaço para injeção.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"unsafe-html","title":"HTML inserido sem sanitização","description":"Conteúdo dinâmico inserido como HTML pode permitir XSS.","metrics":["findings"],"defaultSeverity":"warning"},{"id":"shell-injection","title":"Comando de shell montado com dados dinâmicos","description":"Valores interpolados em um comando de shell podem executar comandos arbitrários.","metrics":["findings"],"defaultSeverity":"warning"}],"issueCode":["export class Utilities {","import { b } from './b';","import { d } from './d';","import { User } from './user';","export const neverImported = 2;","import { used, helper } from './library'; // helper: import nao usado","const forgotten = 1; // variavel nao usada","function orphan(): void { // funcao nao referenciada","class Relic {} // classe nao utilizada","console.log('nunca'); // inacessivel","export const nobodyImportsThisFile = 1;","export const unusedExport = () => internal(); // ninguem importa","export const internal = () => 3; // so usado aqui dentro","export const second = () => 2; // o namespace so usa first","const totals = new Map\u003cstring, number>();","export function route(requests, table) {","export function route(requests, table) {","group.items.forEach(item => { // funcao aninhada: sexto nivel"],"blockCode":["const totals = new Map\u003cstring, number>();\nfor (const entry of entries) {\n  if (!entry.active || entry.price \u003c= 0) {\n    continue;\n  }\n  const discount = entry.tags.includes('promo') ? 0.9 : 1;\n  const amount = entry.price * entry.quantity * discount;\n  const current = totals.get(entry.owner.name) ?? 0;\n  totals.set(entry.owner.name, current + Math.round(amount * 100) / 100);\n}\nreturn totals;"]}</script>
+<script>
+'use strict';
+
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const FILES = new Map(DATA.files.map(file => [file.path, file]));
+const RULES = new Map(DATA.rules.map(rule => [rule.id, rule]));
+const PAGE_SIZE = 50;
+/** Em um projeto com produção e testes, as medidas do resumo consideram só a produção. */
+const HAS_BOTH_SCOPES = DATA.summary.testFiles > 0 && DATA.summary.testFiles < DATA.summary.files;
+
+const METRICS = [
+  ['cyclomatic', 'Complexidade ciclomática'],
+  ['cognitive', 'Complexidade cognitiva'],
+  ['cbo', 'CBO'],
+  ['lcom', 'LCOM4'],
+  ['duplication', 'Duplicação'],
+  ['circular-dependencies', 'Dependências circulares'],
+  ['coupling', 'Acoplamento Ca/Ce'],
+  ['nesting', 'Aninhamento'],
+  ['dead-code', 'Código morto'],
+  ['findings', 'Findings'],
+];
+
+const SEVERITIES = {
+  error: { label: 'Erro', plural: 'erros', icon: 'critical', color: 'var(--critical)' },
+  warning: { label: 'Aviso', plural: 'avisos', icon: 'warning', color: 'var(--warning)' },
+  info: { label: 'Informação', plural: 'informações', icon: 'info', color: 'var(--neutral)' },
+};
+const SEVERITY_ORDER = ['error', 'warning', 'info'];
+
+const state = { file: '', metric: '', severity: '', rule: '', scope: '', module: null };
+
+// Formatação
+
+const integer = new Intl.NumberFormat('pt-BR');
+const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const ratio = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const plural = (count, one, many) => `${integer.format(count)} ${count === 1 ? one : many}`;
+const percent = value => `${decimal.format(value)}%`;
+
+function duration(milliseconds) {
+  return milliseconds < 1000
+    ? `${integer.format(Math.max(1, Math.round(milliseconds)))} ms`
+    : `${ratio.format(milliseconds / 1000)} s`;
+}
+
+// DOM. Todo texto entra como nó de texto: nomes e código vêm do projeto analisado.
+
+function h(tag, attributes, ...children) {
+  const element = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes ?? {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (name.startsWith('on')) element.addEventListener(name.slice(2), value);
+    else if (name.startsWith('--')) element.style.setProperty(name, value);
+    else element.setAttribute(name, value === true ? '' : value);
+  }
+  element.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+  return element;
+}
+
+const icon = name =>
+  document.getElementById('icons').content.querySelector(`[data-icon="${name}"]`).cloneNode(true);
+
+const status = (name, text) => h('span', { class: 'status' }, icon(name), text);
+
+/** Caminho com o diretório em segundo plano. Sem outra ação, clicar filtra pelo arquivo. */
+function path(file, line, title = 'Filtrar por este arquivo', onclick = () => filterBy({ file })) {
+  const at = file.lastIndexOf('/') + 1;
+  return h(
+    'button',
+    { type: 'button', class: 'path', title, onclick },
+    h('span', { class: 'dir' }, file.slice(0, at)),
+    file.slice(at) + (line ? `:${line}` : ''),
+  );
+}
+
+const moduleLink = file => path(file, null, 'Ver as relações deste módulo', () => selectModule(file));
+
+const lines = range => (range.endLine > range.line ? `${range.line}-${range.endLine}` : `${range.line}`);
+
+/** Texto em que os trechos entre crases são código. */
+const rich = text => text.split('`').map((part, index) => (index % 2 ? h('code', null, part) : part));
+
+function section(title, description, ...content) {
+  return h(
+    'section',
+    { class: 'section' },
+    h('div', { class: 'section-head' }, h('h2', null, title), description && h('p', null, description)),
+    ...content,
+  );
+}
+
+const panel = (...content) => h('div', { class: 'panel' }, ...content);
+const empty = text => panel(h('p', { class: 'empty' }, text));
+
+// Dica ao passar o mouse ou focar. Só repete ou detalha o que já está visível.
+
+const tip = document.getElementById('tip');
+
+function withTip(element, value, label) {
+  const show = event => {
+    tip.replaceChildren(h('strong', null, value), h('span', null, label));
+    tip.hidden = false;
+    const box = element.getBoundingClientRect();
+    const x = event.clientX || box.left + box.width / 2;
+    const y = event.clientY || box.top;
+    tip.style.left = `${Math.min(x + 14, innerWidth - tip.offsetWidth - 8)}px`;
+    tip.style.top = `${Math.max(8, y - tip.offsetHeight - 12)}px`;
+  };
+  const hide = () => { tip.hidden = true; };
+  element.addEventListener('pointermove', show);
+  element.addEventListener('pointerleave', hide);
+  element.addEventListener('focus', show);
+  element.addEventListener('blur', hide);
+  return element;
+}
+
+/**
+ * Barras horizontais com o valor na ponta.
+ * Linha: { label, value, detail, color, icon, onclick, limitAfter }.
+ */
+function bars(rows, labelWidth) {
+  const highest = Math.max(1, ...rows.map(row => row.value));
+  const list = h('div', { class: 'bars', '--label': labelWidth });
+  for (const row of rows) {
+    const bar = h(
+      row.onclick ? 'button' : 'div',
+      { class: 'bar', type: row.onclick && 'button', tabindex: row.onclick ? null : 0, onclick: row.onclick },
+      h('span', { class: 'bar-label' }, row.icon && icon(row.icon), h('span', null, row.label)),
+      h(
+        'span',
+        { class: 'bar-track' },
+        h('span', { class: row.value ? 'bar-fill' : 'bar-fill zero', '--size': row.value / highest, '--fill': row.color }),
+        h('span', { class: 'bar-value' }, integer.format(row.value)),
+      ),
+    );
+    list.append(withTip(bar, integer.format(row.value), row.detail ?? row.label));
+    if (row.limitAfter) list.append(h('div', { class: 'limit' }, row.limitAfter));
+  }
+  return list;
+}
+
+/** Tabela ordenável e paginada. Coluna: { label, value, cell, numeric }. */
+function table(columns, rows, { sort = 0, descending = true, empty: message = 'Nada a mostrar.' } = {}) {
+  if (rows.length === 0) return empty(message);
+  let order = { column: sort, descending };
+  let shown = PAGE_SIZE;
+  const body = h('tbody');
+  const more = h('div', { class: 'more' });
+  const headers = columns.map((column, index) =>
+    h(
+      'th',
+      { scope: 'col', class: column.numeric && 'number' },
+      h('button', { type: 'button', class: 'sort', onclick: () => sortBy(index) }, column.label),
+    ),
+  );
+
+  function sortBy(index) {
+    order = {
+      column: index,
+      descending: order.column === index ? !order.descending : Boolean(columns[index].numeric),
+    };
+    render();
+  }
+
+  function render() {
+    const { value } = columns[order.column];
+    const direction = order.descending ? -1 : 1;
+    // Valores ausentes ficam sempre no fim.
+    const compare = (a, b) => {
+      const [x, y] = [value(a), value(b)];
+      if (x === y) return 0;
+      if (x === undefined || x === null) return 1;
+      if (y === undefined || y === null) return -1;
+      return (x < y ? -1 : 1) * direction;
+    };
+    const sorted = [...rows].sort(compare).slice(0, shown);
+    body.replaceChildren(
+      ...sorted.map(row =>
+        h('tr', null, columns.map((column, index) => {
+          const content = column.cell ? column.cell(row) : column.value(row) ?? '—';
+          return h(index === 0 ? 'th' : 'td', { scope: index === 0 && 'row', class: column.numeric && 'number' }, content);
+        })),
+      ),
+    );
+    headers.forEach((header, index) => {
+      if (index === order.column) header.setAttribute('aria-sort', order.descending ? 'descending' : 'ascending');
+      else header.removeAttribute('aria-sort');
+    });
+    more.hidden = shown >= rows.length;
+    more.replaceChildren(
+      h('button', { type: 'button', class: 'quiet', onclick: () => { shown += PAGE_SIZE * 4; render(); } }, 'Mostrar mais'),
+      `${integer.format(Math.min(shown, rows.length))} de ${integer.format(rows.length)}`,
+    );
+  }
+
+  render();
+  return panel(
+    h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, headers)), body)),
+    more,
+  );
+}
+
+/** Número com destaque quando passa do limite. */
+function measured(value, limit) {
+  if (value === undefined || value === null) return '—';
+  const text = Number.isInteger(value) ? integer.format(value) : decimal.format(value);
+  if (value <= limit) return text;
+  return h('span', { class: 'over', title: `Acima do limite de ${limit}` }, icon('warning'), text);
+}
+
+/** As duas colunas de uma medida agregada por arquivo. */
+const averageAndMax = (label, key) => [
+  { label: `${label}: média`, numeric: true, value: row => row[key]?.average, cell: row => (row[key] ? decimal.format(row[key].average) : '—') },
+  { label: 'máx.', numeric: true, value: row => row[key]?.max, cell: row => measured(row[key]?.max, DATA.limits[key]) },
+];
+
+// Filtros
+
+function matches(filePath) {
+  const file = FILES.get(filePath);
+  return (
+    (!state.scope || file?.scope === state.scope) &&
+    (!state.file || filePath.toLowerCase().includes(state.file.toLowerCase()))
+  );
+}
+
+const visibleFiles = () => DATA.files.filter(file => matches(file.path));
+
+const visibleFunctions = () =>
+  visibleFiles().flatMap(file => file.functions.map(entry => ({ ...entry, file: file.path })));
+
+const visibleClasses = () =>
+  visibleFiles().flatMap(file => file.classes.map(entry => ({ ...entry, file: file.path })));
+
+function filterBy(changes) {
+  Object.assign(state, changes);
+  syncFilters();
+  render();
+  scrollTo({ top: 0 });
+}
+
+/** Abre a lista de ocorrências já filtrada. */
+function openFindings(changes) {
+  Object.assign(state, { file: '', metric: '', severity: '', rule: '', scope: '' }, changes);
+  syncFilters();
+  if (location.hash === '#findings') render();
+  else location.hash = '#findings';
+}
+
+const filterInputs = {
+  file: document.getElementById('filter-file'),
+  metric: document.getElementById('filter-metric'),
+  severity: document.getElementById('filter-severity'),
+  rule: document.getElementById('filter-rule'),
+  scope: document.getElementById('filter-scope'),
+};
+
+function options(select, entries, selected) {
+  select.replaceChildren(
+    ...entries.map(([value, label]) => h('option', { value, selected: value === selected }, label)),
+  );
+}
+
+function syncFilters() {
+  // Só entram nas listas as opções que têm alguma ocorrência.
+  const byRule = countBy(DATA.issues, issue => issue.rule);
+  const present = DATA.rules.filter(rule => byRule.has(rule.id));
+  const metrics = METRICS.filter(([id]) => present.some(rule => rule.metrics.includes(id)));
+  if (state.metric && !RULES.get(state.rule)?.metrics.includes(state.metric)) state.rule = '';
+  const rules = present.filter(rule => !state.metric || rule.metrics.includes(state.metric));
+
+  options(filterInputs.metric, [['', 'Todas'], ...metrics], state.metric);
+  options(
+    filterInputs.severity,
+    [['', 'Todas'], ...SEVERITY_ORDER.map(id => [id, SEVERITIES[id].label])],
+    state.severity,
+  );
+  options(
+    filterInputs.rule,
+    [['', 'Todos'], ...rules.map(rule => [rule.id, `${rule.title} (${byRule.get(rule.id)})`])],
+    state.rule,
+  );
+  filterInputs.file.value = state.file;
+  filterInputs.scope.value = state.scope;
+}
+
+function countBy(items, key) {
+  const counts = new Map();
+  for (const item of items) counts.set(key(item), (counts.get(key(item)) ?? 0) + 1);
+  return counts;
+}
+
+// Visão geral
+
+function metricCards() {
+  const { summary, limits } = DATA;
+  const above = (count, limit, one, many) =>
+    count === 0
+      ? status('good', `Nada acima de ${limit}`)
+      : status('warning', `${plural(count, one, many)} acima de ${limit}`);
+  const distribution = (values, unit, one, many) =>
+    values && {
+      value: values.count ? decimal.format(values.average) : '—',
+      unit: values.count ? `média por ${unit}` : '',
+      detail: values.maxAt
+        ? `Máximo de ${integer.format(values.max)} em ${values.maxAt.name}`
+        : `Nenhuma ${unit} no projeto`,
+      status: values.count ? above(values.aboveLimit, values.limit, one, many) : null,
+    };
+  const total = counts => counts.error + counts.warning + counts.info;
+
+  const content = {
+    cyclomatic: distribution(summary.cyclomatic, 'função', 'função', 'funções'),
+    cognitive: distribution(summary.cognitive, 'função', 'função', 'funções'),
+    nesting: distribution(summary.nesting, 'função', 'função', 'funções'),
+    cbo: distribution(summary.cbo, 'classe', 'classe', 'classes'),
+    lcom: distribution(summary.lcom4, 'classe', 'classe', 'classes'),
+    duplication: summary.duplication && {
+      value: percent(summary.duplication.percent),
+      unit: 'das linhas',
+      detail: `${plural(summary.duplication.duplicatedLines, 'linha', 'linhas')} em ${plural(summary.duplication.files, 'arquivo', 'arquivos')}`,
+      status: summary.duplication.blocks
+        ? status('warning', plural(summary.duplication.blocks, 'bloco repetido', 'blocos repetidos'))
+        : status('good', 'Nenhum bloco repetido'),
+    },
+    'circular-dependencies': summary.circularDependencies && {
+      value: integer.format(summary.circularDependencies.groups),
+      unit: summary.circularDependencies.groups === 1 ? 'ciclo' : 'ciclos',
+      detail: summary.circularDependencies.typeOnlyGroups
+        ? `Mais ${integer.format(summary.circularDependencies.typeOnlyGroups)} só entre tipos`
+        : 'Entre módulos do projeto',
+      status: summary.circularDependencies.groups
+        ? status('warning', `${plural(summary.circularDependencies.modules, 'módulo envolvido', 'módulos envolvidos')}`)
+        : status('good', 'Nenhum módulo em ciclo'),
+    },
+    coupling: summary.coupling && {
+      value: decimal.format(summary.coupling.average),
+      unit: 'média por módulo',
+      detail: summary.coupling.maxEfferent
+        ? `Máximo de ${integer.format(summary.coupling.maxEfferent.value)} em ${fileName(summary.coupling.maxEfferent.file)}`
+        : 'Nenhuma dependência interna',
+      status: above(summary.coupling.aboveLimit, limits.efferentCoupling, 'módulo', 'módulos'),
+    },
+    'dead-code': summary.deadCode && {
+      value: integer.format(summary.deadCode.certain + summary.deadCode.suspect),
+      unit: 'ocorrências',
+      detail: `${integer.format(summary.deadCode.certain)} certas, ${integer.format(summary.deadCode.suspect)} suspeitas`,
+      status: summary.deadCode.certain
+        ? status('warning', `${integer.format(summary.deadCode.certain)} sem nenhum uso`)
+        : status('good', 'Nada comprovadamente morto'),
+    },
+    findings: summary.findings && {
+      value: integer.format(total(summary.findings)),
+      unit: 'ocorrências',
+      detail: SEVERITY_ORDER.map(id => `${integer.format(summary.findings[id])} ${SEVERITIES[id].plural}`).join(', '),
+      status: summary.findings.error
+        ? status('critical', `${plural(summary.findings.error, 'erro provável', 'erros prováveis')}`)
+        : summary.findings.warning
+          ? status('warning', 'Nenhum erro, mas há avisos')
+          : status('good', 'Nenhum erro ou aviso'),
+    },
+  };
+
+  return h(
+    'div',
+    { class: 'cards' },
+    METRICS.map(([id, label]) => {
+      const card = content[id];
+      if (!card) {
+        return h('div', { class: 'panel card' },
+          h('span', { class: 'card-label' }, label),
+          h('span', { class: 'card-detail' }, 'Não calculada nesta execução'));
+      }
+      return h(
+        'a',
+        { class: 'panel card', href: `#${CARD_VIEWS[id][0]}`, onclick: () => filterLikeCard(id) },
+        h('span', { class: 'card-label' }, label),
+        h('span', { class: 'card-value' }, card.value, ' ', h('small', null, card.unit)),
+        h('span', { class: 'card-detail' }, card.detail),
+        card.status,
+      );
+    }),
+  );
+}
+
+/** A aba que cada cartão abre e o que o número dele considera. */
+const CARD_VIEWS = {
+  cyclomatic: ['complexidade', 'production'],
+  cognitive: ['complexidade', 'production'],
+  nesting: ['complexidade', 'production'],
+  cbo: ['arquitetura', 'production'],
+  lcom: ['arquitetura', 'production'],
+  coupling: ['arquitetura', 'production'],
+  'circular-dependencies': ['arquitetura', ''],
+  duplication: ['duplicacao', ''],
+  'dead-code': ['findings', ''],
+  findings: ['findings', ''],
+};
+
+/** Deixa os filtros como o cartão mede, para que a aba aberta por ele mostre os mesmos números. */
+function filterLikeCard(id) {
+  const [view, scope] = CARD_VIEWS[id];
+  const metric = view === 'findings' ? id : '';
+  Object.assign(state, { file: '', metric, severity: '', rule: '', scope: HAS_BOTH_SCOPES ? scope : '' });
+  syncFilters();
+}
+
+const fileName = file => file.slice(file.lastIndexOf('/') + 1);
+
+function parseErrors() {
+  if (DATA.parseErrors.length === 0) return null;
+  return section(
+    'Erros de parsing',
+    'Estes arquivos têm sintaxe que o parser não aceitou. As medidas deles podem estar incompletas.',
+    table(
+      [
+        { label: 'Arquivo', value: row => row.file, cell: row => path(row.file, row.line) },
+        { label: 'Erro', value: row => row.message },
+      ],
+      DATA.parseErrors,
+      { descending: false },
+    ),
+  );
+}
+
+function overview() {
+  const byRule = [...countBy(DATA.issues, issue => issue.rule)].sort((a, b) => b[1] - a[1]);
+  const weight = { error: 100, warning: 10, info: 1 };
+  const byFile = new Map();
+  for (const issue of DATA.issues) {
+    const entry = byFile.get(issue.file) ?? { file: issue.file, error: 0, warning: 0, info: 0, weight: 0 };
+    entry[issue.severity] += 1;
+    entry.weight += weight[issue.severity];
+    byFile.set(issue.file, entry);
+  }
+  const worst = [...byFile.values()].sort((a, b) => b.weight - a.weight).slice(0, 10);
+
+  const scopeNote = HAS_BOTH_SCOPES
+    ? 'Medidas do código de produção; ciclos, código morto e findings incluem os testes. '
+    : '';
+  return [
+    section('As 10 métricas', `${scopeNote}Clique em um cartão para ver mais.`, metricCards()),
+    parseErrors(),
+    DATA.issues.length === 0
+      ? section('Ocorrências', null, empty('Nenhuma ocorrência encontrada.'))
+      : h(
+          'div',
+          { class: 'columns' },
+          section(
+            'Ocorrências por severidade',
+            null,
+            h('figure', { class: 'panel chart' }, bars(
+              SEVERITY_ORDER.map(id => ({
+                label: SEVERITIES[id].label,
+                icon: SEVERITIES[id].icon,
+                color: SEVERITIES[id].color,
+                value: DATA.summary.issues[id],
+                detail: `Ver ${SEVERITIES[id].plural}`,
+                onclick: () => openFindings({ severity: id }),
+              })),
+              '110px',
+            )),
+            h('h2', null, 'Tipos mais comuns'),
+            h('figure', { class: 'panel chart' }, bars(
+              byRule.slice(0, 8).map(([id, count]) => ({
+                label: RULES.get(id).title,
+                value: count,
+                detail: RULES.get(id).title,
+                onclick: () => openFindings({ rule: id }),
+              })),
+              'minmax(120px, 46%)',
+            )),
+          ),
+          section(
+            'Arquivos que pedem mais atenção',
+            null,
+            table(
+              [
+                { label: 'Arquivo', value: row => row.file, cell: row => path(row.file, null, 'Ver as ocorrências deste arquivo', () => openFindings({ file: row.file })) },
+                ...SEVERITY_ORDER.map(id => ({
+                  label: { error: 'Erros', warning: 'Avisos', info: 'Info' }[id],
+                  numeric: true,
+                  value: row => row[id],
+                  cell: row => integer.format(row[id]),
+                })),
+              ],
+              worst,
+              { sort: 1 },
+            ),
+          ),
+        ),
+  ];
+}
+
+// Complexidade
+
+function distributionChart(title, key, functions, buckets, limit) {
+  const values = functions.map(entry => entry[key]).filter(value => value !== undefined);
+  const label = ({ from, to }) => (to === undefined ? `${from}+` : from === to ? `${from}` : `${from}–${to}`);
+  const rows = buckets.map(bucket => ({
+    label: label(bucket),
+    value: values.filter(value => value >= bucket.from && (bucket.to === undefined || value <= bucket.to)).length,
+    limitAfter: bucket.to === limit && `limite ${limit}`,
+  }));
+  for (const row of rows) {
+    const share = values.length ? (row.value * 100) / values.length : 0;
+    row.detail = `funções entre ${row.label}, ${percent(share)} do total`;
+  }
+  const average = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
+  const highest = values.reduce((max, value) => Math.max(max, value), 0);
+  return h(
+    'figure',
+    { class: 'panel chart' },
+    h('figcaption', null,
+      h('h3', null, title),
+      h('span', { class: 'muted' }, `Média ${decimal.format(average)}, máximo ${integer.format(highest)}`)),
+    bars(rows, '56px'),
+  );
+}
+
+function complexity() {
+  const { summary, limits } = DATA;
+  const functions = visibleFunctions();
+  const charts = [
+    ['Complexidade ciclomática', 'cyclomatic', 'Ciclomática'],
+    ['Complexidade cognitiva', 'cognitive', 'Cognitiva'],
+    ['Aninhamento', 'nesting', 'Aninhamento'],
+  ].filter(([, key]) => summary[key]);
+  if (charts.length === 0) return [empty('Nenhuma métrica de complexidade foi calculada nesta execução.')];
+  if (functions.length === 0) return [empty('Nenhuma função corresponde aos filtros.')];
+
+  const functionColumns = [
+    { label: 'Função', value: row => row.name, cell: row => [h('code', null, row.name), row.kind === 'module' ? null : h('span', { class: 'muted' }, ` ${plural(row.endLine - row.line + 1, 'linha', 'linhas')}`)] },
+    { label: 'Local', value: row => row.file, cell: row => path(row.file, row.line) },
+    summary.cyclomatic && { label: 'Ciclomática', numeric: true, value: row => row.cyclomatic, cell: row => measured(row.cyclomatic, limits.cyclomatic) },
+    summary.cognitive && { label: 'Cognitiva', numeric: true, value: row => row.cognitive, cell: row => measured(row.cognitive, limits.cognitive) },
+    summary.nesting && { label: 'Aninhamento', numeric: true, value: row => row.nesting, cell: row => measured(row.nesting, limits.nesting) },
+    summary.nesting && { label: 'Ponto mais fundo', numeric: true, value: row => row.deepestLine, cell: row => (row.deepestLine ? `linha ${row.deepestLine}` : '—') },
+  ].filter(Boolean);
+
+  return [
+    section(
+      'Distribuição',
+      'Quantas funções há em cada faixa. A linha tracejada marca o limite configurado.',
+      h('div', { class: 'columns' }, charts.map(([title, key]) =>
+        distributionChart(title, key, functions, summary[key].buckets, limits[key]))),
+    ),
+    section(
+      'Funções mais complexas',
+      'Clique no nome de uma coluna para reordenar.',
+      table(functionColumns, functions, { sort: summary.cognitive ? functionColumns.findIndex(it => it.label === 'Cognitiva') : 2 }),
+    ),
+    section(
+      'Por arquivo',
+      null,
+      table(
+        [
+          { label: 'Arquivo', value: row => row.path, cell: row => path(row.path) },
+          { label: 'Funções', numeric: true, value: row => row.functions.length },
+          ...charts.flatMap(([, key, label]) => averageAndMax(label, key)),
+        ],
+        visibleFiles().filter(file => file.functions.length > 0),
+        { sort: 3 },
+      ),
+    ),
+  ];
+}
+
+// Arquitetura
+
+let dependentsByFile;
+
+function dependentsOf(file) {
+  if (!dependentsByFile) {
+    dependentsByFile = new Map();
+    for (const { path: from, coupling } of DATA.files) {
+      for (const to of coupling?.dependencies ?? []) {
+        if (!dependentsByFile.has(to)) dependentsByFile.set(to, []);
+        dependentsByFile.get(to).push(from);
+      }
+    }
+  }
+  return dependentsByFile.get(file) ?? [];
+}
+
+function cycles() {
+  const visible = DATA.cycles.filter(group => group.modules.some(matches));
+  const description = 'Módulos que dependem uns dos outros, direta ou indiretamente. Imports sob demanda não formam ciclos.';
+  if (visible.length === 0) return section('Dependências circulares', description, empty('Nenhum ciclo encontrado.'));
+  return section(
+    'Dependências circulares',
+    description,
+    panel(h('div', { class: 'stack' }, visible.map(group => {
+      const isDirect = group.cycles.every(cycle => cycle.length <= 2);
+      const list = h('ol');
+      const show = count => {
+        list.replaceChildren(...group.cycles.slice(0, count).map(cycle =>
+          h('li', null, [...cycle, cycle[0]].flatMap((module, index) => [
+            index > 0 && h('span', { class: 'arrow' }, '→'),
+            moduleLink(module),
+          ]))));
+      };
+      show(3);
+      const hidden = group.cycles.length - 3;
+      return h(
+        'div',
+        { class: 'cycle padded' },
+        h('div', { class: 'cycle-head' },
+          h('h3', null, plural(group.modules.length, 'módulo', 'módulos')),
+          h('span', { class: 'tag' }, isDirect ? 'direto' : 'indireto'),
+          group.typeOnly && h('span', { class: 'tag' }, 'só entre tipos'),
+          group.truncated && h('span', { class: 'tag' }, 'lista parcial de ciclos')),
+        list,
+        hidden > 0 && h('p', null, h('button', {
+          type: 'button',
+          class: 'quiet',
+          onclick: event => { show(group.cycles.length); event.target.remove(); },
+        }, `Mostrar mais ${plural(hidden, 'ciclo', 'ciclos')}`)),
+      );
+    }))),
+  );
+}
+
+function selectModule(module) {
+  state.module = module;
+  const explorer = document.getElementById('explorer');
+  explorer?.replaceChildren(...explorerContent(module));
+  explorer?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function explorerContent(module) {
+  const { coupling, lines: lineCount } = FILES.get(module);
+  const side = (title, modules, message) =>
+    h('div', null,
+      h('h3', null, title),
+      modules.length === 0
+        ? h('p', { class: 'muted' }, message)
+        : h('ul', null, modules.map(other => h('li', null, moduleLink(other)))));
+  return [
+    side(`Usado por ${plural(coupling.afferent, 'módulo', 'módulos')}`, dependentsOf(module), 'Nenhum módulo do projeto o importa.'),
+    h('div', { class: 'focus' },
+      h('p', null, path(module)),
+      h('dl', null,
+        h('dt', null, 'Ca, acoplamento aferente'), h('dd', null, integer.format(coupling.afferent)),
+        h('dt', null, 'Ce, acoplamento eferente'), h('dd', null, integer.format(coupling.efferent)),
+        h('dt', null, 'Instabilidade'), h('dd', null, coupling.instability === undefined ? '—' : ratio.format(coupling.instability)),
+        h('dt', null, 'Linhas'), h('dd', null, integer.format(lineCount)))),
+    side(`Depende de ${plural(coupling.efferent, 'módulo', 'módulos')}`, coupling.dependencies, 'Não importa nada do projeto.'),
+  ];
+}
+
+/** Agrupa os módulos por diretório, no menor nível que separe o projeto em partes. */
+function directories(files) {
+  const MAX_GROUPS = 14;
+  const groupAt = depth => file => file.split('/').slice(0, -1).slice(0, depth).join('/') || '(raiz)';
+  let depth = 1;
+  let sizes = countBy(files, file => groupAt(depth)(file.path));
+  while (sizes.size < 4 && depth < 6) {
+    depth += 1;
+    sizes = countBy(files, file => groupAt(depth)(file.path));
+  }
+  const kept = new Set([...sizes].sort((a, b) => b[1] - a[1]).slice(0, MAX_GROUPS).map(([name]) => name));
+  return file => {
+    const group = groupAt(depth)(file);
+    return kept.has(group) ? group : '(outros)';
+  };
+}
+
+function directoryMatrix(files) {
+  const groupOf = directories(files);
+  const counts = new Map();
+  const groups = new Set();
+  for (const file of files) {
+    const from = groupOf(file.path);
+    groups.add(from);
+    for (const to of file.coupling.dependencies) {
+      if (!matches(to)) continue;
+      const key = `${from}\n${groupOf(to)}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  // Os grupos sem nome próprio, `(raiz)` e `(outros)`, ficam no fim.
+  const names = [...groups].sort((a, b) => a.startsWith('(') - b.startsWith('(') || (a < b ? -1 : 1));
+  if (names.length < 2) return null;
+  const between = [...counts].filter(([key]) => { const [from, to] = key.split('\n'); return from !== to; });
+  const highest = Math.max(1, ...between.map(([, count]) => count));
+
+  // O prefixo comum a todos os diretórios só repetiria a mesma informação.
+  const real = names.filter(name => !name.startsWith('('));
+  let shared = real[0]?.split('/').slice(0, -1) ?? [];
+  for (const name of real) {
+    const parts = name.split('/');
+    shared = shared.filter((part, index) => shared.slice(0, index + 1).every((it, at) => it === parts[at]) && index < parts.length - 1);
+  }
+  const prefix = shared.length ? `${shared.join('/')}/` : '';
+  const short = name => (name.startsWith('(') ? name : name.slice(prefix.length));
+
+  return section(
+    'Relações entre diretórios',
+    `Quantas dependências saem do diretório da linha para o da coluna.${prefix ? ` Dentro de ${prefix}.` : ''} Valores dos dois lados da diagonal indicam diretórios que dependem um do outro.`,
+    panel(h('div', { class: 'scroll padded' }, h(
+      'table',
+      { class: 'matrix' },
+      h('thead', null, h('tr', null, h('td'), names.map(name => h('th', { scope: 'col' }, h('span', null, short(name)))))),
+      h('tbody', null, names.map(from => h(
+        'tr',
+        null,
+        h('th', { scope: 'row' }, short(from)),
+        names.map(to => {
+          const count = counts.get(`${from}\n${to}`) ?? 0;
+          if (from === to) return h('td', { class: 'own', title: 'Dependências internas' }, count || '');
+          if (count === 0) return h('td');
+          const step = Math.max(1, Math.ceil(Math.sqrt(count / highest) * 6));
+          return withTip(
+            h('td', { class: `s${step}`, tabindex: 0 }, integer.format(count)),
+            plural(count, 'dependência', 'dependências'),
+            `de ${from} para ${to}`,
+          );
+        }),
+      ))),
+    ))),
+  );
+}
+
+function architecture() {
+  const { summary, limits } = DATA;
+  const content = [];
+  if (summary.circularDependencies) content.push(cycles());
+
+  if (summary.coupling) {
+    const modules = visibleFiles();
+    if (modules.length > 0) {
+      const degree = file => file.coupling.afferent + file.coupling.efferent;
+      const isVisible = state.module && matches(state.module);
+      const focus = isVisible ? state.module : modules.reduce((a, b) => (degree(b) > degree(a) ? b : a)).path;
+      content.push(
+        section(
+          'Relações entre módulos',
+          'Clique em um módulo para navegar pelas dependências dele.',
+          h('div', { class: 'panel explorer', id: 'explorer' }, explorerContent(focus)),
+        ),
+        directoryMatrix(modules),
+      );
+    }
+    content.push(section(
+      'Acoplamento por módulo',
+      'Ca conta quem depende do módulo; Ce, de quem ele depende. Instabilidade é Ce / (Ca + Ce): perto de 0, muitos dependem dele; perto de 1, ele depende de muitos.',
+      table(
+        [
+          { label: 'Módulo', value: row => row.path, cell: row => moduleLink(row.path) },
+          { label: 'Ca', numeric: true, value: row => row.coupling.afferent },
+          { label: 'Ce', numeric: true, value: row => row.coupling.efferent, cell: row => measured(row.coupling.efferent, limits.efferentCoupling) },
+          { label: 'Instabilidade', numeric: true, value: row => row.coupling.instability, cell: row => (row.coupling.instability === undefined ? '—' : ratio.format(row.coupling.instability)) },
+          { label: 'Linhas', numeric: true, value: row => row.lines, cell: row => integer.format(row.lines) },
+        ],
+        modules,
+        { sort: 1, empty: 'Nenhum módulo corresponde aos filtros.' },
+      ),
+    ));
+  }
+
+  if (summary.cbo || summary.lcom4) {
+    content.push(section(
+      'Coesão e acoplamento por classe',
+      'CBO conta as classes e os módulos de que a classe depende. LCOM4 conta os grupos de métodos que não compartilham estado: 1 é uma classe coesa.',
+      table(
+        [
+          { label: 'Classe', value: row => row.name, cell: row => h('code', null, row.name) },
+          { label: 'Local', value: row => row.file, cell: row => path(row.file, row.line) },
+          summary.cbo && { label: 'CBO', numeric: true, value: row => row.cbo, cell: row => measured(row.cbo, limits.cbo) },
+          summary.lcom4 && { label: 'LCOM4', numeric: true, value: row => row.lcom4, cell: row => measured(row.lcom4, limits.lcom4) },
+          summary.cbo && { label: 'Depende de', value: row => row.dependencies?.length, cell: row => h('span', { class: 'muted' }, row.dependencies?.join(', ') || '—') },
+          summary.lcom4 && { label: 'Grupos de métodos', value: row => row.methodGroups?.length, cell: row => h('span', { class: 'muted' }, row.methodGroups?.length > 1 ? row.methodGroups.map(group => `{${group.join(', ')}}`).join(' ') : '—') },
+        ].filter(Boolean),
+        visibleClasses(),
+        { sort: 2, empty: 'Nenhuma classe corresponde aos filtros.' },
+      ),
+    ));
+  }
+  const withClasses = visibleFiles().filter(file => file.cbo);
+  if (withClasses.length > 0) {
+    content.push(section('CBO por arquivo', null, table(
+      [
+        { label: 'Arquivo', value: row => row.path, cell: row => path(row.path) },
+        { label: 'Classes', numeric: true, value: row => row.classes.length },
+        ...averageAndMax('CBO', 'cbo'),
+      ],
+      withClasses,
+      { sort: 3 },
+    )));
+  }
+  return content.length ? content : [empty('Nenhuma métrica de arquitetura foi calculada nesta execução.')];
+}
+
+// Duplicação
+
+function duplication() {
+  const { summary } = DATA;
+  if (!summary.duplication) return [empty('A duplicação não foi calculada nesta execução.')];
+  const blocks = DATA.duplicatedBlocks
+    .map((block, index) => ({ ...block, code: DATA.blockCode[index] }))
+    .filter(block => block.occurrences.some(range => matches(range.file)));
+  const files = visibleFiles().filter(file => file.duplicatedLines !== undefined);
+  const duplicated = files.reduce((sum, file) => sum + file.duplicatedLines, 0);
+  const total = files.reduce((sum, file) => sum + file.lines, 0);
+  const affected = files.filter(file => file.duplicatedLines > 0);
+  const tile = (label, value, detail) =>
+    h('div', { class: 'panel card' },
+      h('span', { class: 'card-label' }, label),
+      h('span', { class: 'card-value' }, value),
+      h('span', { class: 'card-detail' }, detail));
+
+  let shown = PAGE_SIZE;
+  const list = h('div', { class: 'stack' });
+  const more = h('div', { class: 'more' });
+  const showBlocks = () => {
+    list.replaceChildren(...blocks.slice(0, shown).map(block => h(
+      'details',
+      null,
+      h('summary', null,
+        h('strong', null, plural(block.lines, 'linha', 'linhas')),
+        h('span', null, `em ${block.occurrences.length} lugares`),
+        h('span', { class: 'muted' }, `${integer.format(block.tokens)} tokens`),
+        h('span', { class: 'path muted' }, [...new Set(block.occurrences.map(range => fileName(range.file)))].slice(0, 4).join(', '))),
+      h('div', { class: 'detail' },
+        h('ul', null, block.occurrences.map(range => h('li', null, path(range.file, lines(range))))),
+        block.code && h('pre', null, block.code, block.occurrences[0].endLine - block.occurrences[0].line >= 30 && '\n…')),
+    )));
+    more.hidden = shown >= blocks.length;
+    more.replaceChildren(
+      h('button', { type: 'button', class: 'quiet', onclick: () => { shown += PAGE_SIZE; showBlocks(); } }, 'Mostrar mais'),
+      `${integer.format(Math.min(shown, blocks.length))} de ${integer.format(blocks.length)}`,
+    );
+  };
+  showBlocks();
+
+  return [
+    section('Código duplicado', 'Trechos iguais ignorando formatação, comentários, literais e nomes de variáveis locais.',
+      h('div', { class: 'cards' },
+        tile('Linhas duplicadas', percent(total ? (duplicated * 100) / total : 0), `${integer.format(duplicated)} de ${plural(total, 'linha', 'linhas')}`),
+        tile('Blocos', integer.format(blocks.length), 'trechos repetidos'),
+        tile('Arquivos envolvidos', integer.format(affected.length), `de ${integer.format(files.length)} comparados`))),
+    section('Blocos duplicados', 'Do maior impacto para o menor. Abra um bloco para ver onde ele se repete.',
+      blocks.length ? panel(list, more) : empty('Nenhum bloco duplicado.')),
+    affected.length > 0 && section('Por arquivo', null, table(
+      [
+        { label: 'Arquivo', value: row => row.path, cell: row => path(row.path) },
+        { label: 'Linhas duplicadas', numeric: true, value: row => row.duplicatedLines, cell: row => integer.format(row.duplicatedLines) },
+        { label: 'Do arquivo', numeric: true, value: row => row.duplicatedLines / row.lines, cell: row => percent((row.duplicatedLines * 100) / row.lines) },
+      ],
+      affected,
+      { sort: 1 },
+    )),
+  ];
+}
+
+// Findings
+
+function findings() {
+  const order = Object.fromEntries(SEVERITY_ORDER.map((id, index) => [id, index]));
+  const visible = DATA.issues
+    .map((issue, index) => ({ issue, code: DATA.issueCode[index] }))
+    .filter(({ issue }) =>
+      (matches(issue.file) || (issue.related ?? []).some(range => matches(range.file))) &&
+      (!state.severity || issue.severity === state.severity) &&
+      (!state.rule || issue.rule === state.rule) &&
+      (!state.metric || RULES.get(issue.rule).metrics.includes(state.metric)))
+    .sort((a, b) => order[a.issue.severity] - order[b.issue.severity]);
+  if (visible.length === 0) {
+    return [empty(DATA.issues.length ? 'Nenhuma ocorrência corresponde aos filtros.' : 'Nenhuma ocorrência encontrada.')];
+  }
+
+  const counts = countBy(visible, ({ issue }) => issue.severity);
+  let shown = PAGE_SIZE;
+  const list = h('div', { class: 'stack' });
+  const more = h('div', { class: 'more' });
+  const show = () => {
+    list.append(...visible.slice(list.childElementCount, shown).map(issueItem));
+    more.hidden = shown >= visible.length;
+    more.replaceChildren(
+      h('button', { type: 'button', class: 'quiet', onclick: () => { shown += PAGE_SIZE * 2; show(); } }, 'Mostrar mais'),
+      `${integer.format(Math.min(shown, visible.length))} de ${integer.format(visible.length)}`,
+    );
+  };
+  show();
+  return [
+    section(
+      plural(visible.length, 'ocorrência', 'ocorrências'),
+      SEVERITY_ORDER.filter(id => counts.has(id)).map(id => `${integer.format(counts.get(id))} ${counts.get(id) === 1 ? SEVERITIES[id].label.toLowerCase() : SEVERITIES[id].plural}`).join(', '),
+      panel(list, more),
+    ),
+  ];
+}
+
+function issueItem({ issue, code }) {
+  const severity = SEVERITIES[issue.severity];
+  const rule = RULES.get(issue.rule);
+  return h(
+    'article',
+    { class: 'issue' },
+    status(severity.icon, severity.label),
+    h('div', { class: 'issue-body' },
+      h('div', { class: 'issue-head' },
+        h('div', { class: 'issue-title' },
+          h('h3', { title: rule.description }, rule.title),
+          h('span', { class: 'tag' }, issue.rule),
+          issue.confidence === 'suspect' && h('span', { class: 'tag', title: 'A análise estática não garante: pode haver uso que ela não enxerga.' }, 'suspeita')),
+        path(issue.file, `${issue.line}:${issue.column}`)),
+      h('p', null, rich(issue.message)),
+      code && h('pre', null, code),
+      issue.related?.length > 0 && h('p', { class: 'muted' }, 'Também em ', issue.related.slice(0, 6).flatMap((range, index) => [
+        index > 0 && ', ',
+        path(range.file, range.endLine > 1 ? lines(range) : null),
+      ]), issue.related.length > 6 && ` e mais ${issue.related.length - 6}`),
+      issue.suggestion && h('p', { class: 'muted' }, rich(issue.suggestion))),
+  );
+}
+
+// Navegação
+
+const VIEWS = {
+  resumo: { render: overview, filters: false },
+  complexidade: { render: complexity, filters: true },
+  arquitetura: { render: architecture, filters: true },
+  duplicacao: { render: duplication, filters: true },
+  findings: { render: findings, filters: true },
+};
+
+function currentView() {
+  const name = location.hash.slice(1);
+  return VIEWS[name] ? name : 'resumo';
+}
+
+function render() {
+  const name = currentView();
+  tip.hidden = true;
+  for (const link of document.querySelectorAll('#tabs a')) {
+    if (link.hash === `#${name}`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.getElementById('filters').hidden = !VIEWS[name].filters;
+  for (const label of document.querySelectorAll('[data-for]')) label.hidden = label.dataset.for !== name;
+  document.getElementById('view').replaceChildren(...VIEWS[name].render().filter(Boolean));
+}
+
+function start() {
+  const { analysis, project, summary, tool } = DATA;
+  document.getElementById('project').textContent = project;
+  document.getElementById('tool').textContent = `${tool.name} ${tool.version}`;
+  const date = new Date(analysis.date).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short' });
+  const tests = summary.testFiles ? `, ${integer.format(summary.testFiles)} de teste` : '';
+  document.getElementById('run').textContent = [
+    date,
+    `${plural(summary.files, 'arquivo analisado', 'arquivos analisados')}${tests}`,
+    `${plural(summary.codeLines, 'linha de código', 'linhas de código')}`,
+    DATA.parseErrors.length ? plural(DATA.parseErrors.length, 'erro de parsing', 'erros de parsing') : 'nenhum erro de parsing',
+    `análise em ${duration(analysis.durationMs)}`,
+  ].join(' · ');
+
+  const theme = document.getElementById('theme');
+  const isDark = () =>
+    (document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const labelTheme = () => { theme.textContent = isDark() ? 'Tema claro' : 'Tema escuro'; };
+  theme.addEventListener('click', () => {
+    document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
+    labelTheme();
+  });
+  labelTheme();
+
+  let pending;
+  filterInputs.file.addEventListener('input', event => {
+    state.file = event.target.value.trim();
+    clearTimeout(pending);
+    pending = setTimeout(render, 120);
+  });
+  for (const name of ['metric', 'severity', 'rule', 'scope']) {
+    filterInputs[name].addEventListener('change', event => {
+      state[name] = event.target.value;
+      syncFilters();
+      render();
+    });
+  }
+  const form = document.getElementById('filters');
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    filterBy({ file: '', metric: '', severity: '', rule: '', scope: '' });
+  });
+  addEventListener('hashchange', () => {
+    render();
+    scrollTo({ top: 0 });
+  });
+  syncFilters();
+  render();
+}
+
+start();
+
+</script>
+</body>
+</html>
